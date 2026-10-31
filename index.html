@@ -352,7 +352,7 @@ html[data-t=dark] .rbig b{color:var(--gold)}
 <div class="tag">seu estilo começa nos detalhes</div>
 <h1 class="script" data-sp="-.12">Ana Macedo</h1>
 <p class="lead">Unhas, sobrancelha e lash feitas com capricho. Escolha o procedimento, veja os valores e peça seu horário em um toque.</p>
-<div class="btns"><a class="btn gold" id="heroWa" href="#">Garanta seu glow up ✨</a><a class="btn ghost" href="#galeria">Ver trabalhos</a></div>
+<div class="btns"><a class="btn gold" id="heroWa" href="#agendar">Garanta seu glow up ✨</a><a class="btn ghost" href="#galeria">Ver trabalhos</a></div>
 <div class="pills"><a href="#servicos">✦ Unhas</a><a href="#servicos">✦ Sobrancelhas</a><a href="#servicos">✦ Lash Lifting</a></div>
 <div class="stats"><div><b>3</b>anos de lash</div><div><b>2</b>anos de sobrancelha</div><div><b>1</b>ano de unhas</div></div>
 <p class="info">Seg a sex 13h às 20h · sáb 8h às 19h · Pix, dinheiro ou cartão · Horário confirmado pelo WhatsApp</p>
@@ -508,7 +508,7 @@ mb.onclick=()=>{const o=menu.classList.toggle('open');mb.textContent=o?'fechar':
 const closeMenu=()=>{menu.classList.remove('open');mb.textContent='menu';mb.setAttribute('aria-expanded',false)};
 menu.querySelectorAll('a').forEach(a=>a.onclick=e=>{closeMenu();if(a.dataset.p){e.preventDefault();const [p,t]=a.dataset.p.split(':');openP(p,t)}});
 /* whatsapp por seção */
-const fab=$('#fab');fab.href=wa($('#hero').dataset.msg);$('#heroWa').href=fab.href;$('#heroWa').target='_blank';
+const fab=$('#fab');fab.href=wa($('#hero').dataset.msg);
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fab.href=wa(e.target.dataset.msg)}),{threshold:.5}).observe&&
 document.querySelectorAll('section[data-msg]').forEach(s=>{});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fab.href=wa(e.target.dataset.msg)}),{threshold:.45});
