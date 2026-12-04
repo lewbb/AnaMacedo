@@ -453,7 +453,7 @@ html[data-t=dark] .rbig b{color:var(--gold)}
 <div class="pa-cta"><span class="rs">vamos juntas?</span><h2>Quer ser parceira?</h2><p style="opacity:.85;margin:0 0 18px">Tem um trabalho que combina com o meu? Me chama que a gente conversa.</p><a class="btn gold" target="_blank" rel="noopener" href="${''}">Falar com a Ana</a></div>
 </div></section></div></div>
 <div class="panel" id="p-admin" role="dialog" aria-modal="true" aria-label="Painel da Ana"><div class="phead"><div class="prow"><span class="script">Painel da Ana</span><span><button class="pback" id="aOut" hidden>sair</button> <button class="pback" data-close>← modo cliente</button></span></div>
-<div class="tabs" data-g="admin" id="aTabs" hidden><button class="tab on" data-t="ped">Pedidos</button><button class="tab" data-t="img">Imagens</button><button class="tab" data-t="val">Valores</button><button class="tab" data-t="promo">Promoções</button><button class="tab" data-t="parc">Parcerias</button><button class="tab" data-t="res">Resumo</button><button class="tab" data-t="cli">Clientes</button><button class="tab" data-t="blq">Bloqueios</button><button class="tab" data-t="ava">Avaliações</button></div></div>
+<div class="tabs" data-g="admin" id="aTabs" hidden><button class="tab on" data-t="ped">Pedidos</button><button class="tab" data-t="img">Imagens</button><button class="tab" data-t="val">Valores</button><button class="tab" data-t="promo">Promoções</button><button class="tab" data-t="parc">Parcerias</button><button class="tab" data-t="res">Resumo</button><button class="tab" data-t="cli">Clientes</button><button class="tab" data-t="blq">Horários</button><button class="tab" data-t="ava">Avaliações</button></div></div>
 <div class="tp on apane" data-g="admin" data-id="login"><h2>Entrar no painel</h2><form id="aLf"><label>E-mail<input type="email" id="aEm" required autocomplete="username"></label><label>Senha<input type="password" id="aPw" required autocomplete="current-password"></label><p class="aerr" id="aLe" role="alert"></p><button class="btn gold" type="submit">Entrar</button></form></div>
 <div class="tp apane" data-g="admin" data-id="ped"><h2>Pedidos de horário</h2><div class="tabs" id="aF"></div><div id="aL"></div><p style="text-align:center"><button class="btn ghost sm" id="aR">Atualizar</button></p></div>
 <div class="tp apane" data-g="admin" data-id="img"><h2>Imagens do site</h2><p style="opacity:.8">Escolha uma foto do celular ou do computador. Ela aparece no site na hora.</p><div id="aImg"></div></div>
@@ -462,7 +462,11 @@ html[data-t=dark] .rbig b{color:var(--gold)}
 <div class="tp apane" data-g="admin" data-id="parc"><h2>Parcerias</h2><p style="opacity:.8">Adicione, edite ou exclua. Cada parceria aparece na página Parcerias do site, com foto e animações.</p><div id="aParc"></div></div>
 <div class="tp apane" data-g="admin" data-id="res"><h2>Resumo</h2><div id="aRes"></div><h2 style="margin-top:28px">Relatório do mês</h2><label>Mês<input type="month" id="aMes"></label><div id="aRel"></div></div>
 <div class="tp apane" data-g="admin" data-id="cli"><h2>Clientes</h2><div id="aAni"></div><div id="aCli"></div></div>
-<div class="tp apane" data-g="admin" data-id="blq"><h2>Bloquear horários</h2><p style="opacity:.8">Horários bloqueados somem da lista de horários livres para as clientes.</p><form id="bF"><label>Data<input type="date" id="bd" required></label><label>De<input type="time" id="bi" required value="08:00"></label><label>Até<input type="time" id="bf" required value="19:00"></label><label>Motivo (só você vê)<input id="bm"></label><p class="aerr" id="bE" role="alert"></p><button class="btn gold" type="submit">Bloquear</button></form><div id="bL"></div></div>
+<div class="tp apane" data-g="admin" data-id="blq"><h2>Horários de atendimento</h2><p style="opacity:.8">Aqui você decide quando as clientes podem pedir horário. As mudanças aparecem no site na hora.</p>
+<h3 class="ag">Semana (horário de sempre)</h3><div id="hS"></div>
+<h3 class="ag">Incluir horário novo</h3><p style="opacity:.8">Abra um dia que normalmente é fechado (um domingo, por exemplo) ou horários além do normal só em uma data.</p>
+<form id="hF"><label>Data<input type="date" id="hd" required></label><label>De<input type="time" id="hi" required value="09:00"></label><label>Até<input type="time" id="hf" required value="12:00"></label><p class="aerr" id="hE" role="alert"></p><button class="btn gold" type="submit">Incluir horário</button></form><div id="hL"></div>
+<h3 class="ag">Excluir horários</h3><p style="opacity:.8">Horários bloqueados somem da lista de horários livres para as clientes. Para fechar um dia inteiro, bloqueie de 00:00 até 23:59.</p><form id="bF"><label>Data<input type="date" id="bd" required></label><label>De<input type="time" id="bi" required value="08:00"></label><label>Até<input type="time" id="bf" required value="19:00"></label><label>Motivo (só você vê)<input id="bm"></label><p class="aerr" id="bE" role="alert"></p><button class="btn gold" type="submit">Bloquear</button></form><div id="bL"></div></div>
 <div class="tp apane" data-g="admin" data-id="ava"><h2>Avaliações</h2><p style="opacity:.8">Só as aprovadas aparecem no site.</p><div id="aAv"></div></div></div>
 <a id="agb" href="#agendar">Garanta o seu momento 💅✨</a>
 <div id="rlb" hidden><button class="nv" id="rlx" aria-label="Fechar">✕</button><button class="nv" id="rlp" aria-label="Foto anterior">‹</button><img id="rli" alt="Foto da avaliação"><button class="nv" id="rln" aria-label="Próxima foto">›</button></div>
@@ -564,13 +568,21 @@ let bloq=[];
 const hojeStr=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 function busy(dv,a,b){return [...ocup.map(o=>[o.data,toMin(o.horario),toMin(o.horario)+o.duracao_min]),...bloq.map(o=>[o.data,toMin(o.inicio),toMin(o.fim)])].some(([x,i,f])=>x===dv&&a<f&&i<b)}
 function conflito(){const dv=d.value,hv=$('#fh').value;if(!dv||!hv)return null;const i=toMin(hv);return busy(dv,i,i+dur($('#fs').value))}
-const AGENDA={passo:30};/* seg a sex 13h-20h, sábado 8h-19h, domingo fechado */
-const HORAS=dv=>{const w=new Date(dv+'T12:00').getDay();return w===0?null:w===6?[8*60,19*60]:[13*60,20*60]};
+const AGENDA={passo:30};/* padrão: seg a sex 13h-20h, sábado 8h-19h, domingo fechado. A Ana muda tudo isso no painel (aba Horários) */
+let AG={};/* CFG.agenda = {semana:{0..6:[ini,fim]|null}, extras:[{id,data,inicio,fim}]} */
+const SEMANA_PAD={0:null,1:[780,1200],2:[780,1200],3:[780,1200],4:[780,1200],5:[780,1200],6:[480,1140]};
+const semanaCfg=()=>Object.assign({},SEMANA_PAD,AG.semana||{});
+const HORAS=dv=>{const b=semanaCfg()[new Date(dv+'T12:00').getDay()],l=[];if(b)l.push(b);(AG.extras||[]).forEach(x=>{if(x.data===dv)l.push([toMin(x.inicio),toMin(x.fim)])});return l};
+const hTxt=m=>Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');
+function descHor(){const N=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],S=semanaCfg(),ord=[1,2,3,4,5,6,0],gr=[];
+ord.forEach(w=>{const b=S[w],k=b?b[0]+'-'+b[1]:'x',u=gr[gr.length-1];if(u&&u.k===k)u.d.push(w);else gr.push({k,b,d:[w]})});
+return gr.map(g=>{const a=N[g.d[0]],z=N[g.d[g.d.length-1]],nome=g.d.length>1?a+' a '+z.toLowerCase():a;return g.b?`${nome}, das ${hTxt(g.b[0])} às ${hTxt(g.b[1])}`:`${nome} fechado`}).join(' · ')}
 function drawSlots(){const box=$('#slots'),dv=d.value,fh=$('#fh'),msg=t=>box.innerHTML=`<span style="opacity:.75;font-size:.92rem">${t}</span>`;
 if(!dv){fh.value='';return msg('Escolha a data para ver os horários livres.')}
-if(new Date(dv+'T12:00').getDay()===0){fh.value='';return msg('Não atendo aos domingos.')}
-const du=dur($('#fs').value),n=new Date(),agora=n.getHours()*60+n.getMinutes(),hj=dv===hojeStr(),l=[];
-const hh=HORAS(dv);for(let m=hh[0];m+du<=hh[1];m+=AGENDA.passo)if(!busy(dv,m,m+du)&&!(hj&&m<=agora))l.push(fmtH(m));
+const hh=HORAS(dv);if(!hh.length){fh.value='';return msg('Não há atendimento neste dia. Escolha outra data.')}
+const du=dur($('#fs').value),n=new Date(),agora=n.getHours()*60+n.getMinutes(),hj=dv===hojeStr(),st=new Set();
+hh.forEach(([a,b])=>{for(let m=a;m+du<=b;m+=AGENDA.passo)if(!busy(dv,m,m+du)&&!(hj&&m<=agora))st.add(m)});
+const l=[...st].sort((x,y)=>x-y).map(fmtH);
 if(!l.includes(fh.value))fh.value='';
 box.innerHTML=l.length?l.map(h=>`<button type="button" class="chip${h===fh.value?' on':''}" data-h="${h}">${h}</button>`).join(''):'';if(!l.length)msg('Sem horários livres neste dia. Tente outra data.')}
 $('#slots').onclick=e=>{const h=e.target.dataset.h;if(!h)return;$('#fh').value=h;$('#err').textContent='';drawSlots()};
@@ -581,7 +593,7 @@ async function carregarOcupados(){if(!sb)return;try{const {data,error}=await sb.
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];let cm=new Date();cm.setDate(1);
 function drawCal(){const y=cm.getFullYear(),mo=cm.getMonth(),t=new Date(),dif=(y-t.getFullYear())*12+mo-t.getMonth(),n=new Date(y,mo+1,0).getDate(),hj=hojeStr(),z=x=>String(x).padStart(2,'0');
 let c='';for(let i=0;i<new Date(y,mo,1).getDay();i++)c+='<i></i>';
-for(let k=1;k<=n;k++){const ds=`${y}-${z(mo+1)}-${z(k)}`,off=ds<hj||new Date(y,mo,k).getDay()===0;c+=`<button type="button" data-d="${ds}"${off?' disabled':''} class="${ds===d.value?'on ':''}${ds===hj?'hj':''}">${k}</button>`}
+for(let k=1;k<=n;k++){const ds=`${y}-${z(mo+1)}-${z(k)}`,off=ds<hj||!HORAS(ds).length;c+=`<button type="button" data-d="${ds}"${off?' disabled':''} class="${ds===d.value?'on ':''}${ds===hj?'hj':''}">${k}</button>`}
 $('#pc').innerHTML=`<div class="mh"><button type="button" class="mn" data-m="-1" aria-label="Mês anterior"${dif<=0?' disabled':''}>‹</button><div class="mt">${MESES[mo]}</div><button type="button" class="mn" data-m="1" aria-label="Próximo mês"${dif>=3?' disabled':''}>›</button></div><div class="wd">${['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].map(x=>`<span>${x}</span>`).join('')}</div><div class="dg">${c}</div>`}
 $('#pc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){cm.setMonth(cm.getMonth()+ +b.dataset.m);drawCal();return}
 if(b.dataset.d){d.value=b.dataset.d;d.dispatchEvent(new Event('input'));drawCal()}};drawCal();
@@ -591,8 +603,8 @@ async function handleAgendamento(e) {
   const err=$('#err');
   if(tel().length<10){err.textContent='Informe seu WhatsApp com DDD.';return}
   if(!d.value){err.textContent='Escolha uma data no calendário.';return}
-  if(new Date(d.value+'T12:00').getDay()===0) {
-    err.textContent='Não atendo aos domingos. Escolha outra data.';
+  if(!HORAS(d.value).length) {
+    err.textContent='Não há atendimento neste dia. Escolha outra data.';
     return;
   }
   if(!$('#fh').value){err.textContent='Escolha um horário livre.';return}
@@ -745,15 +757,17 @@ pb.hidden=!p;if(p){const pr=p.por!=null&&p.por!=='';pb.textContent='🎁 '+p.tit
 const tem=!!p||cs.length;$('#promoBox').hidden=!tem;document.querySelector('.two').classList.toggle('solo',!tem)}
 function applyCfg(){
 const I=CFG.img||{},P=CFG.preco||{},bg=u=>`url('${u}') center/cover`;
-SERV.forEach(s=>{if(s.n in P)s.preco=P[s.n]});FOTOS.forEach((f,i)=>f.img=I['g'+i]||'');Object.assign(LOC,CFG.loc||{});
+SERV.forEach(s=>{if(s.n in P)s.preco=P[s.n]});FOTOS.forEach((f,i)=>f.img=I['g'+i]||'');AG=CFG.agenda||{};Object.assign(LOC,CFG.loc||{});LOC.hor=descHor();
 const cur=($('.tabs[data-g=svc] .tab.on')||{dataset:{t:'unha'}}).dataset.t;rSvc();setTab('svc',cur);draw();
-drawPromo();drawParc();
+drawPromo();drawParc();drawCal();drawSlots();
+{const i=$('#hero .info');if(i)i.textContent=descHor().replace(/, das /g,' ')+' · Pix, dinheiro ou cartão · Horário confirmado pelo WhatsApp';
+$$('details').forEach(x=>{const q=x.querySelector('summary');if(q&&q.textContent.trim()==='Quais dias você atende?')x.querySelector('p').textContent='Atendo assim: '+descHor().replace(/, das /g,', das ')+'.'})}
 const lv=[LOC.end,LOC.est,LOC.ref,LOC.hor];$$('#loc .bx p').forEach((p,i)=>p.textContent=lv[i]);
 $('#maps').href=LOC.maps||wa('Olá! Como chego ao local do atendimento?');drawMapa();
 const h=$('.hpic'),ht=h.querySelector('.script');h.style.background=I.hero?bg(I.hero):'';h.classList.toggle('has',!!I.hero);ht.hidden=!!I.hero;
 $('.ba .af').style.background=I.depois?bg(I.depois):'';$('.ba .be').style.background=I.antes?bg(I.antes):'';
 $$('#sobre .g2 .bx').forEach((b,i)=>{const u=I['c'+i];b.innerHTML=`<p><b>${CERT[i]}</b></p>`+(u?`<img src="${esc(u)}" alt="Certificado ${CERT[i]}" style="width:100%;border-radius:12px;margin-top:6px">`:'<p style="opacity:.6">(foto do certificado)</p>')})}
-async function loadCfg(){if(sb){try{const {data}=await sb.from('site_config').select('data').eq('id',1).maybeSingle();if(data&&data.data)CFG=Object.assign(CFG,data.data)}catch(e){console.warn(e)}}applyCfg();rImg();rVal();rPromo();rParc()}
+async function loadCfg(){if(sb){try{const {data}=await sb.from('site_config').select('data').eq('id',1).maybeSingle();if(data&&data.data)CFG=Object.assign(CFG,data.data)}catch(e){console.warn(e)}}applyCfg();rImg();rVal();rPromo();rParc();rAgenda()}
 /* login */
 if(sb)sb.auth.getSession().then(({data})=>setAdmin(!!(data&&data.session)));
 $('#aLf').onsubmit=async e=>{e.preventDefault();$('#aLe').textContent='';
@@ -794,11 +808,11 @@ $('#aImg').onclick=async e=>{const k=e.target.dataset.rm;if(!k)return;delete CFG
 function rVal(){const f=(id,l,v,ph)=>`<label>${l}<input id="${id}" value="${esc(v??'')}"${ph?` placeholder="${ph}"`:''}></label>`;
 $('#aVal').innerHTML=`<h3 class="ag">Serviços (R$)</h3><div class="g1">${SERV.map((s,i)=>f('vp'+i,s.n,s.preco,'ex.: 120')).join('')}</div>
 <h3 class="ag">Pix e sinal</h3><div class="g1">${f('vpx','Chave Pix (aparece depois do pedido)',CFG.pix)}${f('vsn','Valor do sinal (R$)',CFG.sinal,'ex.: 30')}</div>
-<h3 class="ag">Local</h3><div class="g1">${f('vle','Endereço',LOC.end)}${f('vlp','Estacionamento',LOC.est)}${f('vlr','Pontos de referência',LOC.ref)}${f('vlh','Horários',LOC.hor)}${f('vlm','Link do Google Maps',LOC.maps)}</div>
+<h3 class="ag">Local</h3><div class="g1">${f('vle','Endereço',LOC.end)}${f('vlp','Estacionamento',LOC.est)}${f('vlr','Pontos de referência',LOC.ref)}${f('vlm','Link do Google Maps',LOC.maps)}</div>
 <p><button class="btn gold" id="vSave">Salvar alterações</button> <span id="vOk"></span></p>`}
 $('#aVal').onclick=async e=>{if(e.target.id!=='vSave')return;const n=id=>{const v=$('#'+id).value.trim().replace(',','.');return v===''||isNaN(v)?null:Number(v)};
 CFG.preco={};SERV.forEach((s,i)=>CFG.preco[s.n]=n('vp'+i));CFG.pix=$('#vpx').value.trim();CFG.sinal=n('vsn');
-CFG.loc={end:$('#vle').value,est:$('#vlp').value,ref:$('#vlr').value,hor:$('#vlh').value,maps:$('#vlm').value.trim()};
+CFG.loc={end:$('#vle').value,est:$('#vlp').value,ref:$('#vlr').value,maps:$('#vlm').value.trim()};
 const er=await saveCfg();$('#vOk').textContent=er?'Erro: '+er.message:'Salvo ✓';if(!er)applyCfg()};
 /* aba Promoções: cadastrar, editar e remover promoção e combos */
 let PC=[];
@@ -955,6 +969,20 @@ $('#bF').onsubmit=async e=>{e.preventDefault();const E=$('#bE');E.textContent=''
 const {error}=await sb.from('bloqueios').insert({data:$('#bd').value,inicio:$('#bi').value,fim:$('#bf').value,motivo:$('#bm').value.trim()});
 if(error){E.textContent='Erro: '+error.message;return}$('#bm').value='';loadBloq()};
 $('#bL').onclick=async e=>{const id=e.target.dataset.bd;if(!id)return;const {error}=await sb.from('bloqueios').delete().eq('id',id);if(error)alert(error.message);loadBloq()};
+/* horários: semana + extras (guardados em site_config, mesmo lugar das promoções) */
+const DIAS_AG=[[1,'Segunda'],[2,'Terça'],[3,'Quarta'],[4,'Quinta'],[5,'Sexta'],[6,'Sábado'],[0,'Domingo']];
+function rAgenda(){const S=semanaCfg(),hj=hojeStr(),ex=(AG.extras||[]).filter(x=>x.data>=hj).sort((a,b)=>(a.data+a.inicio).localeCompare(b.data+b.inicio));
+$('#hS').innerHTML=DIAS_AG.map(([w,n])=>{const b=S[w];return `<div class="acard" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center"><label class="ck" style="grid-column:1/-1"><input type="checkbox" id="hk${w}"${b?' checked':''}> <b>${n}</b></label><input type="time" id="hi${w}" value="${b?fmtH(b[0]):'09:00'}" aria-label="${n}: abre"><input type="time" id="hj${w}" value="${b?fmtH(b[1]):'18:00'}" aria-label="${n}: fecha"></div>`}).join('')+'<p><button class="btn gold" id="hSave" type="button">Salvar semana</button> <span id="hOk"></span></p>';
+$('#hL').innerHTML=ex.length?ex.map(x=>`<div class="acard"><div class="atop"><h3>${dm(x.data)} · ${hm(x.inicio)} às ${hm(x.fim)}</h3><button class="btn sm ghost" data-hx="${esc(x.id)}">Excluir</button></div></div>`).join(''):'<p class="vazio">Nenhum horário extra.</p>'}
+async function saveAg(nv){const ant=CFG.agenda;CFG.agenda=nv;const er=await saveCfg();if(er){CFG.agenda=ant;alert('Não foi possível salvar: '+er.message);return false}applyCfg();rAgenda();return true}
+$('#hS').onclick=async e=>{if(e.target.id!=='hSave')return;const sem={};
+for(const [w,n] of DIAS_AG){if($('#hk'+w).checked){const a=$('#hi'+w).value,b=$('#hj'+w).value;if(!a||!b||a>=b){$('#hOk').textContent=n+': o horário de fechar precisa ser depois do de abrir.';return}sem[w]=[toMin(a),toMin(b)]}else sem[w]=null}
+e.target.disabled=true;$('#hOk').textContent='Salvando…';const ok=await saveAg(Object.assign({},AG,{semana:sem}));e.target.disabled=false;$('#hOk').textContent=ok?'Salvo ✓':''};
+$('#hF').onsubmit=async e=>{e.preventDefault();const E=$('#hE');E.textContent='';if($('#hi').value>=$('#hf').value){E.textContent='O horário final precisa ser depois do inicial.';return}
+if($('#hd').value<hojeStr()){E.textContent='Escolha uma data a partir de hoje.';return}
+const novo={id:'x'+Date.now().toString(36),data:$('#hd').value,inicio:$('#hi').value,fim:$('#hf').value},lista=(AG.extras||[]).filter(x=>x.data>=hojeStr()).concat(novo);
+if(await saveAg(Object.assign({},AG,{extras:lista})))E.textContent='Incluído ✓'};
+$('#hL').onclick=async e=>{const id=e.target.dataset.hx;if(!id)return;const x=(AG.extras||[]).find(y=>y.id===id)||{};if(!confirm('Excluir o horário extra de '+dm(x.data||'0000-00-00')+'?'))return;e.target.disabled=true;await saveAg(Object.assign({},AG,{extras:(AG.extras||[]).filter(y=>y.id!==id)}))};
 /* mapa */
 function drawMapa(){const real=LOC.end&&!/^Enviado/i.test(LOC.end),q=encodeURIComponent(LOC.end||''),m=$('#maps');let f=$('#mapf');if(!f){f=document.createElement('div');f.id='mapf';m.insertAdjacentElement('beforebegin',f)}
 f.innerHTML=real?`<iframe title="Mapa do local" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${q}&output=embed" style="width:100%;height:260px;border:0;border-radius:22px;margin:0 0 16px"></iframe>`:'';
