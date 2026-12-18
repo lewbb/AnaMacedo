@@ -566,7 +566,9 @@ const c=_combos().find(x=>x.nome===nome);if(!c)return 90;if(_min(c.tempo))return
 let tx=_n(c.nome+' '+(c.desc||'')),tot=0;[...SERV].sort((x,y)=>y.n.length-x.n.length).forEach(x=>{const k=_n(x.n);if(tx.includes(k)){tot+=_min(x.tempo)||90;tx=tx.split(k).join(' ')}});return tot||120}
 function tipoServ(nome){const sv=SERV.find(x=>x.n===nome);if(sv)return sv.t;const c=_combos().find(x=>x.nome===nome);if(!c)return '';return /unha|alongamento|gel|esmalt|blindagem|pedicure|manicure|nail/.test(_n(c.nome+' '+(c.desc||'')))?'unha':''}
 const precisaSinal=()=>tipoServ($('#fs').value)==='unha';
-function avisoSinal(){const el=$('#sinalAviso'),on=precisaSinal();el.hidden=!on;if(on)el.innerHTML='<b>Unhas têm sinal 💜</b> Para garantir seu horário, é preciso um sinal'+(CFG.sinal?' de <b>'+money(CFG.sinal)+'</b>':'')+' por Pix. Ele é abatido do valor do atendimento. Você recebe a chave Pix logo depois de enviar o pedido.'}
+const SINAL_PAD='Unhas têm sinal 💜 Para garantir seu horário, é preciso um sinal de {valor} por Pix. Ele é abatido do valor do atendimento. Você recebe a chave Pix logo depois de enviar o pedido.';
+function avisoSinal(){const el=$('#sinalAviso'),on=precisaSinal();el.hidden=!on;if(!on)return;
+const t=((CFG.sinalMsg||'').trim()||SINAL_PAD).replace(/\{valor\}/g,CFG.sinal?money(CFG.sinal):'o valor combinado');el.innerHTML=esc(t).replace(/\n/g,'<br>')}
 function rFs(){const f=$('#fs'),v=f.value,cs=combosVis();
 f.innerHTML=Object.keys(GRUPOS).map(g=>`<optgroup label="${GRUPOS[g]}">`+SERV.filter(x=>x.t===g).map(x=>`<option>${x.n}</option>`).join('')+'</optgroup>').join('')+(cs.length?'<optgroup label="Combos">'+cs.map(c=>`<option>${esc(c.nome)}</option>`).join('')+'</optgroup>':'');
 if([...f.options].some(o=>o.value===v))f.value=v;drawCmbForm();avisoSinal()}
@@ -817,11 +819,11 @@ $('#aImg').onclick=async e=>{const k=e.target.dataset.rm;if(!k)return;delete CFG
 /* valores e local */
 function rVal(){const f=(id,l,v,ph)=>`<label>${l}<input id="${id}" value="${esc(v??'')}"${ph?` placeholder="${ph}"`:''}></label>`;
 $('#aVal').innerHTML=`<h3 class="ag">Serviços (R$)</h3><div class="g1">${SERV.map((s,i)=>f('vp'+i,s.n,s.preco,'ex.: 120')).join('')}</div>
-<h3 class="ag">Pix e sinal</h3><div class="g1">${f('vpx','Chave Pix (aparece depois do pedido)',CFG.pix)}${f('vsn','Valor do sinal (R$)',CFG.sinal,'ex.: 30')}</div>
+<h3 class="ag">Pix e sinal</h3><div class="g1">${f('vpx','Chave Pix (aparece depois do pedido)',CFG.pix)}${f('vsn','Valor do sinal (R$)',CFG.sinal,'ex.: 30')}<label>Mensagem do sinal (aparece para quem escolhe unhas)<textarea id="vsm" rows="4">${esc((CFG.sinalMsg||'').trim()||SINAL_PAD)}</textarea></label><p style="opacity:.75;font-size:.85rem;margin:0">Escreva {valor} onde quiser que apareça o valor do sinal. Se apagar tudo, volta para a mensagem padrão.</p></div>
 <h3 class="ag">Local</h3><div class="g1">${f('vle','Endereço',LOC.end)}${f('vlp','Estacionamento',LOC.est)}${f('vlr','Pontos de referência',LOC.ref)}${f('vlm','Link do Google Maps',LOC.maps)}</div>
 <p><button class="btn gold" id="vSave">Salvar alterações</button> <span id="vOk"></span></p>`}
 $('#aVal').onclick=async e=>{if(e.target.id!=='vSave')return;const n=id=>{const v=$('#'+id).value.trim().replace(',','.');return v===''||isNaN(v)?null:Number(v)};
-CFG.preco={};SERV.forEach((s,i)=>CFG.preco[s.n]=n('vp'+i));CFG.pix=$('#vpx').value.trim();CFG.sinal=n('vsn');
+CFG.preco={};SERV.forEach((s,i)=>CFG.preco[s.n]=n('vp'+i));CFG.pix=$('#vpx').value.trim();CFG.sinal=n('vsn');{const m=$('#vsm').value.trim();CFG.sinalMsg=m===SINAL_PAD?'':m}
 CFG.loc={end:$('#vle').value,est:$('#vlp').value,ref:$('#vlr').value,maps:$('#vlm').value.trim()};
 const er=await saveCfg();$('#vOk').textContent=er?'Erro: '+er.message:'Salvo ✓';if(!er)applyCfg()};
 /* aba Promoções: cadastrar, editar e remover promoção e combos */
