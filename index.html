@@ -405,7 +405,6 @@ html[data-t=dark] .rbig b{color:var(--gold)}
 <label class="ck"><input type="checkbox" name="an" value="problema nos olhos"> Problema nos olhos (conjuntivite, terçol)</label>
 <label>Outras alergias ou observações de saúde<input id="fal"></label>
 <label class="ck"><input type="checkbox" id="fdc" required> Declaro que as informações estão corretas</label></fieldset>
-<label class="ck"><input type="checkbox" id="fsa"> Vim pela Sarah 🎁 (ganho um brinde)</label>
 <p id="err" role="alert"></p>
 <button class="btn gold" type="submit">Eleve seu padrão ✦ enviar pedido</button>
 <button class="btn ghost" type="button" id="fw">Sem horário? Entrar na lista de espera</button>
@@ -452,10 +451,11 @@ html[data-t=dark] .rbig b{color:var(--gold)}
 <div class="pa-cta"><span class="rs">vamos juntas?</span><h2>Quer ser parceira?</h2><p style="opacity:.85;margin:0 0 18px">Tem um trabalho que combina com o meu? Me chama que a gente conversa.</p><a class="btn gold" target="_blank" rel="noopener" href="${''}">Falar com a Ana</a></div>
 </div></section></div></div>
 <div class="panel" id="p-admin" role="dialog" aria-modal="true" aria-label="Painel da Ana"><div class="phead"><div class="prow"><span class="script">Painel da Ana</span><span><button class="pback" id="aOut" hidden>sair</button> <button class="pback" data-close>← modo cliente</button></span></div>
-<div class="tabs" data-g="admin" id="aTabs" hidden><button class="tab on" data-t="ped">Pedidos</button><button class="tab" data-t="img">Imagens</button><button class="tab" data-t="val">Valores</button><button class="tab" data-t="promo">Promoções</button><button class="tab" data-t="parc">Parcerias</button><button class="tab" data-t="res">Resumo</button><button class="tab" data-t="cli">Clientes</button><button class="tab" data-t="blq">Horários</button><button class="tab" data-t="ava">Avaliações</button></div></div>
+<div class="tabs" data-g="admin" id="aTabs" hidden><button class="tab on" data-t="ped">Pedidos</button><button class="tab" data-t="img">Imagens</button><button class="tab" data-t="srv">Serviços</button><button class="tab" data-t="val">Valores</button><button class="tab" data-t="promo">Promoções</button><button class="tab" data-t="parc">Parcerias</button><button class="tab" data-t="res">Resumo</button><button class="tab" data-t="cli">Clientes</button><button class="tab" data-t="blq">Horários</button><button class="tab" data-t="ava">Avaliações</button></div></div>
 <div class="tp on apane" data-g="admin" data-id="login"><h2>Entrar no painel</h2><form id="aLf"><label>E-mail<input type="email" id="aEm" required autocomplete="username"></label><label>Senha<input type="password" id="aPw" required autocomplete="current-password"></label><p class="aerr" id="aLe" role="alert"></p><button class="btn gold" type="submit">Entrar</button></form></div>
 <div class="tp apane" data-g="admin" data-id="ped"><h2>Pedidos de horário</h2><div class="tabs" id="aF"></div><div id="aL"></div><p style="text-align:center"><button class="btn ghost sm" id="aR">Atualizar</button></p></div>
 <div class="tp apane" data-g="admin" data-id="img"><h2>Imagens do site</h2><p style="opacity:.8">Escolha uma foto do celular ou do computador. Ela aparece no site na hora.</p><div id="aImg"></div></div>
+<div class="tp apane" data-g="admin" data-id="srv"><h2>Serviços</h2><p style="opacity:.8">Escolha os procedimentos que aparecem no site. Parou de fazer algum? Desligue (dá para religar depois) ou remova. Também dá para adicionar novos e mudar nome, descrição, duração e valor. Nada muda no site até você tocar em <b>Salvar alterações</b>.</p><p style="opacity:.8">A <b>duração</b> define quanto tempo o horário fica ocupado na agenda. Se deixar vazio, o site considera 1h30.</p><div id="aSrv"></div></div>
 <div class="tp apane" data-g="admin" data-id="val"><h2>Valores e local</h2><div id="aVal"></div></div>
 <div class="tp apane" data-g="admin" data-id="promo"><h2>Promoção e combos</h2><p style="opacity:.8">Nada aparece no site até você cadastrar aqui. Use o botão de ligar/desligar para pausar sem apagar. Com data de início, a promoção entra sozinha no dia; depois da data final, ela some sozinha. Enquanto a promoção estiver no ar, aparece um aviso dourado no topo do site.</p><div id="aPromo"></div></div>
 <div class="tp apane" data-g="admin" data-id="parc"><h2>Parcerias</h2><p style="opacity:.8">Adicione, edite ou exclua. Cada parceria aparece na página Parcerias do site, com foto e animações.</p><div id="aParc"></div></div>
@@ -498,11 +498,13 @@ const FOTOS=[
 {c:'unhas',t:'Alongamento',img:''},{c:'unhas',t:'Nail art',img:''},{c:'unhas',t:'Banho de gel',img:''},{c:'unhas',t:'Blindagem',img:''},
 {c:'unhas',t:'Esmaltação em gel',img:''},{c:'unhas',t:'Alongamento',img:''},{c:'sobrancelhas',t:'Design',img:''},{c:'sobrancelhas',t:'Brow lamination',img:''},
 {c:'unhas',t:'Nail art',img:''},{c:'lash',t:'Lash lifting',img:''},{c:'unhas',t:'Banho de gel',img:''},{c:'unhas',t:'Alongamento',img:''}];
+const SERV_PAD=SERV.map(s=>({...s}));
 const GRUPOS={unha:'Unhas',sobr:'Sobrancelhas',lash:'Lash'};
 /* ======================== */
 const $=s=>document.querySelector(s);
 const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 const money=p=>p==null?'R$ ––':'R$ '+Number(p).toFixed(2).replace('.',',');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#igBtn').href=$('#igBtn2').href=IG;
 /* menu */
 const menu=$('#menu'),mb=$('#mbtn');
@@ -521,7 +523,7 @@ hero.addEventListener('pointermove',spark);hero.addEventListener('touchmove',spa
 const svc=$('#svc');
 function rSvc(){svc.innerHTML='';Object.keys(GRUPOS).forEach(g=>{
 const list=SERV.filter(s=>s.t===g);
-svc.insertAdjacentHTML('beforeend',`<div class="tp${g==='unha'?' on':''}${g==='lash'?' quiet':''}" data-g="svc" data-id="${g}">`+list.map(s=>`<div class="card"><h3>${s.n}</h3><div class="pr">${money(s.preco)}</div><p>${s.d}</p><div class="meta">${s.tempo?'<span>Duração: '+s.tempo+'</span>':''}<a href="#agendar" data-ag="${s.n}">Agendar este</a></div></div>`).join('')+'</div>');
+svc.insertAdjacentHTML('beforeend',`<div class="tp${g==='unha'?' on':''}${g==='lash'?' quiet':''}" data-g="svc" data-id="${g}">`+list.map(s=>`<div class="card"><h3>${esc(s.n)}</h3><div class="pr">${money(s.preco)}</div><p>${esc(s.d)}</p><div class="meta">${s.tempo?'<span>Duração: '+esc(s.tempo)+'</span>':''}<a href="#agendar" data-ag="${esc(s.n)}">Agendar este</a></div></div>`).join('')+'</div>');
 });}rSvc();
 $('#fs').innerHTML=SERV.map(s=>`<option>${s.n}</option>`).join('');
 /* quiz */
@@ -532,9 +534,11 @@ const Q=[
 {q:'Quer deixar a unha natural mais forte?',o:[['Sim, quero reforço',{r:'Banho de gel'}],['Não, só quero cor',{g:3}]]},
 {q:'Quanto tempo quer que a cor dure?',o:[['Semanas, com brilho e proteção',{r:'Esmaltação em gel e blindagem'}],['Só um esmalte rápido',{r:'Esmaltação tradicional'}]]},
 {q:'O que você busca nas sobrancelhas?',o:[['Desenho e alinhamento',{r:'Design de sobrancelha'}],['Fios alinhados e com mais volume',{r:'Brow lamination'}]]}];
-function qs(i){const b=$('#qbox');b.innerHTML=`<h3>${Q[i].q}</h3>`;
-Q[i].o.forEach(([t,a])=>{const x=document.createElement('button');x.className='opt';x.textContent=t;x.onclick=()=>a.r?qr(a.r):qs(a.g);b.appendChild(x)})}
-function qr(n){const s=byN(n);$('#qbox').innerHTML=`<div class="res"><p>Combina com você:</p><b>${s.n}</b><p>${s.d}</p><p>${s.tempo?'Duração: '+s.tempo+' · ':''}${money(s.preco)}</p></div><a class="btn gold" href="#agendar" data-ag="${s.n}">Agendar este procedimento</a> <button class="btn ghost" style="color:var(--plum2)" id="redo">Refazer</button>`;$('#redo').onclick=()=>qs(0)}
+const qok=a=>a.r?!!byN(a.r):Q[a.g].o.some(([,x])=>qok(x));
+function qs(i){const b=$('#qbox'),ops=Q[i].o.filter(([,a])=>qok(a));b.innerHTML=`<h3>${Q[i].q}</h3>`;
+if(!ops.length){b.insertAdjacentHTML('beforeend','<p>Me chama no WhatsApp que eu te ajudo a escolher.</p><a class="btn gold" href="#agendar" data-ag="">Agendar meu horário</a>');return}
+ops.forEach(([t,a])=>{const x=document.createElement('button');x.className='opt';x.textContent=t;x.onclick=()=>a.r?qr(a.r):qs(a.g);b.appendChild(x)})}
+function qr(n){const s=byN(n);$('#qbox').innerHTML=`<div class="res"><p>Combina com você:</p><b>${esc(s.n)}</b><p>${esc(s.d)}</p><p>${s.tempo?'Duração: '+s.tempo+' · ':''}${money(s.preco)}</p></div><a class="btn gold" href="#agendar" data-ag="${esc(s.n)}">Agendar este procedimento</a> <button class="btn ghost" style="color:var(--plum2)" id="redo">Refazer</button>`;$('#redo').onclick=()=>qs(0)}
 qs(0);
 /* galeria */
 let fav=[];try{fav=JSON.parse(localStorage.getItem('fav')||'[]')}catch(e){}
@@ -570,7 +574,7 @@ const SINAL_PAD='Unhas têm sinal 💜 Para garantir seu horário, é preciso um
 function avisoSinal(){const el=$('#sinalAviso'),on=precisaSinal();el.hidden=!on;if(!on)return;
 const t=((CFG.sinalMsg||'').trim()||SINAL_PAD).replace(/\{valor\}/g,CFG.sinal?money(CFG.sinal):'o valor combinado');el.innerHTML=esc(t).replace(/\n/g,'<br>')}
 function rFs(){const f=$('#fs'),v=f.value,cs=combosVis();
-f.innerHTML=Object.keys(GRUPOS).map(g=>`<optgroup label="${GRUPOS[g]}">`+SERV.filter(x=>x.t===g).map(x=>`<option>${x.n}</option>`).join('')+'</optgroup>').join('')+(cs.length?'<optgroup label="Combos">'+cs.map(c=>`<option>${esc(c.nome)}</option>`).join('')+'</optgroup>':'');
+f.innerHTML=Object.keys(GRUPOS).filter(g=>SERV.some(x=>x.t===g)).map(g=>`<optgroup label="${GRUPOS[g]}">`+SERV.filter(x=>x.t===g).map(x=>`<option>${esc(x.n)}</option>`).join('')+'</optgroup>').join('')+(cs.length?'<optgroup label="Combos">'+cs.map(c=>`<option>${esc(c.nome)}</option>`).join('')+'</optgroup>':'');
 if([...f.options].some(o=>o.value===v))f.value=v;drawCmbForm();avisoSinal()}
 function drawCmbForm(){const cs=combosVis(),b=$('#cmbForm'),v=$('#fs').value;b.hidden=!cs.length;if(!cs.length){b.innerHTML='';return}
 const sel=cs.find(c=>c.nome===v),has=x=>x!=null&&x!=='';
@@ -628,7 +632,6 @@ async function handleAgendamento(e) {
   let msg=`Olá! Gostaria de agendar ${$('#fs').value}.\nNome: ${$('#fn').value}\nData: ${dd}/${m}/${y}\nHorário: ${$('#fh').value||'a combinar'}`;
   if($('#fo').value)msg+=`\nObs: ${$('#fo').value}`;
   msg+='\nWhatsApp: '+$('#ft').value+'\nFicha de saúde: '+fichaTxt();
-  if($('#fsa').checked)msg+='\nVim pela Sarah.';
   try{
     if(sb){
       const { error } = await sb.from('agendamentos').insert({
@@ -637,8 +640,7 @@ async function handleAgendamento(e) {
         data: d.value,
         horario: $('#fh').value,
         obs: obsFull(),
-        duracao_min: dur($('#fs').value),
-        vim_pela_sarah: $('#fsa').checked
+        duracao_min: dur($('#fs').value)
       });
       if (error) console.error(error);
     }
@@ -746,7 +748,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&curP&&!lb.classList.contains
 
 /* ===== modo admin: pedidos, imagens e valores (tudo protegido pelo login do Supabase) ===== */
 const $$=q=>[...document.querySelectorAll(q)];
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CERT=['Design de sobrancelhas','Lash lifting','Nail Designer','Nail Art'];
 const SLOTS=[['hero','Foto principal (topo do site)']].concat(FOTOS.map((f,i)=>['g'+i,'Trabalho '+(i+1)+' · '+f.t]),[['antes','Antes'],['depois','Depois']],CERT.map((c,i)=>['c'+i,'Certificado: '+c]));
 let isAdmin=false,CFG={img:{},preco:{},promo:null,combos:[],loc:{}},fil='pendente',peds=[];
@@ -769,8 +770,9 @@ pb.hidden=!p;if(p){const pr=p.por!=null&&p.por!=='';pb.textContent='🎁 '+p.tit
 const tem=!!p||cs.length;$('#promoBox').hidden=!tem;document.querySelector('.two').classList.toggle('solo',!tem)}
 function applyCfg(){
 const I=CFG.img||{},P=CFG.preco||{},bg=u=>`url('${u}') center/cover`;
-SERV.forEach(s=>{if(s.n in P)s.preco=P[s.n]});FOTOS.forEach((f,i)=>f.img=I['g'+i]||'');AG=CFG.agenda||{};Object.assign(LOC,CFG.loc||{});LOC.hor=descHor();
-const cur=($('.tabs[data-g=svc] .tab.on')||{dataset:{t:'unha'}}).dataset.t;rSvc();setTab('svc',cur);draw();
+SERV.splice(0,SERV.length,...srvAll().filter(s=>s.ativo!==false&&String(s.n||'').trim()).map(s=>({n:String(s.n).trim(),t:GRUPOS[s.t]?s.t:'unha',d:s.d||'',tempo:s.tempo||'',preco:s.preco==null||s.preco===''?null:Number(s.preco)})));if(!SERV.length)SERV.push(...SERV_PAD.map(s=>({...s})));FOTOS.forEach((f,i)=>f.img=I['g'+i]||'');AG=CFG.agenda||{};Object.assign(LOC,CFG.loc||{});LOC.hor=descHor();
+const cur=($('.tabs[data-g=svc] .tab.on')||{dataset:{t:'unha'}}).dataset.t;rSvc();{const gs=Object.keys(GRUPOS).filter(g=>SERV.some(s=>s.t===g));$$('.tabs[data-g=svc] .tab').forEach(b=>b.hidden=!gs.includes(b.dataset.t));setTab('svc',gs.includes(cur)?cur:gs[0])}draw();
+{const cs=$('#cs'),v1=cs.value,rv=$('#rsv'),v2=rv.value,op=SERV.map(x=>`<option>${esc(x.n)}</option>`).join('');cs.innerHTML=rv.innerHTML=op;if([...cs.options].some(o=>o.value===v1))cs.value=v1;if([...rv.options].some(o=>o.value===v2))rv.value=v2;cal();qs(0)}
 drawPromo();rFs();drawParc();drawCal();drawSlots();
 {const i=$('#hero .info');if(i)i.textContent=descHor().replace(/, das /g,' ')+' · Pix, dinheiro ou cartão · Horário confirmado pelo WhatsApp';
 $$('details').forEach(x=>{const q=x.querySelector('summary');if(q&&q.textContent.trim()==='Quais dias você atende?')x.querySelector('p').textContent='Atendo assim: '+descHor().replace(/, das /g,', das ')+'.'})}
@@ -779,7 +781,7 @@ $('#maps').href=LOC.maps||wa('Olá! Como chego ao local do atendimento?');drawMa
 const h=$('.hpic'),ht=h.querySelector('.script');h.style.background=I.hero?bg(I.hero):'';h.classList.toggle('has',!!I.hero);ht.hidden=!!I.hero;
 $('.ba .af').style.background=I.depois?bg(I.depois):'';$('.ba .be').style.background=I.antes?bg(I.antes):'';
 $$('#sobre .g2 .bx').forEach((b,i)=>{const u=I['c'+i];b.innerHTML=`<p><b>${CERT[i]}</b></p>`+(u?`<img src="${esc(u)}" alt="Certificado ${CERT[i]}" style="width:100%;border-radius:12px;margin-top:6px">`:'<p style="opacity:.6">(foto do certificado)</p>')})}
-async function loadCfg(){if(sb){try{const {data}=await sb.from('site_config').select('data').eq('id',1).maybeSingle();if(data&&data.data)CFG=Object.assign(CFG,data.data)}catch(e){console.warn(e)}}applyCfg();rImg();rVal();rPromo();rParc();rAgenda()}
+async function loadCfg(){if(sb){try{const {data}=await sb.from('site_config').select('data').eq('id',1).maybeSingle();if(data&&data.data)CFG=Object.assign(CFG,data.data)}catch(e){console.warn(e)}}applyCfg();rImg();rVal();rSrv();rPromo();rParc();rAgenda()}
 /* login */
 if(sb)sb.auth.getSession().then(({data})=>setAdmin(!!(data&&data.session)));
 $('#aLf').onsubmit=async e=>{e.preventDefault();$('#aLe').textContent='';
@@ -803,7 +805,7 @@ const d=e.target.closest('[data-del]');
 if(d){const a=peds.find(x=>String(x.id)===d.dataset.del)||{};if(!confirm('Excluir este pedido de '+(a.nome||'cliente')+' ('+(a.servico||'')+')? Não dá para desfazer.'))return;d.disabled=true;const {error}=await sb.from('agendamentos').delete().eq('id',d.dataset.del);if(error){dErr(error);d.disabled=false;return}loadPed();return}
 if(e.target.id==='aDelAll'){const it=peds.filter(a=>fil==='todos'||a.status===fil);if(!it.length)return;if(!confirm('Apagar '+it.length+' pedido(s) desta lista? Não dá para desfazer.'))return;if(!confirm('Tem certeza? Eles serão removidos de vez.'))return;e.target.disabled=true;const {error}=await sb.from('agendamentos').delete().in('id',it.map(a=>a.id));if(error){dErr(error);e.target.disabled=false;return}loadPed();return}
 const b=e.target.closest('button[data-id]');if(!b)return;const up={status:b.dataset.st};
-if(up.status==='concluido'){const a=peds.find(x=>String(x.id)===b.dataset.id)||{},v=prompt('Valor cobrado (R$):',(CFG.preco||{})[a.servico]??'');if(v===null)return;up.valor=Number(String(v).replace(',','.'))||0}
+if(up.status==='concluido'){const a=peds.find(x=>String(x.id)===b.dataset.id)||{},v=prompt('Valor cobrado (R$):',(byN(a.servico)||{}).preco??'');if(v===null)return;up.valor=Number(String(v).replace(',','.'))||0}
 const a0=peds.find(x=>String(x.id)===b.dataset.id)||{};let pw=null;if(up.status==='confirmado'&&telOf(a0))pw=window.open('','_blank');
 b.disabled=true;const {error}=await sb.from('agendamentos').update(up).eq('id',b.dataset.id);
 if(error){if(pw)pw.close();alert('Não foi possível atualizar: '+error.message);b.disabled=false;return}if(pw)pw.location=waTo(telOf(a0),msgConf(a0));loadPed()};
@@ -818,14 +820,37 @@ CFG.img=CFG.img||{};CFG.img[k]=sb.storage.from('site').getPublicUrl(n).data.publ
 $('#aImg').onclick=async e=>{const k=e.target.dataset.rm;if(!k)return;delete CFG.img[k];const er=await saveCfg();if(er)alert(er.message);applyCfg();rImg()};
 /* valores e local */
 function rVal(){const f=(id,l,v,ph)=>`<label>${l}<input id="${id}" value="${esc(v??'')}"${ph?` placeholder="${ph}"`:''}></label>`;
-$('#aVal').innerHTML=`<h3 class="ag">Serviços (R$)</h3><div class="g1">${SERV.map((s,i)=>f('vp'+i,s.n,s.preco,'ex.: 120')).join('')}</div>
+$('#aVal').innerHTML=`<p style="opacity:.8">Os valores dos procedimentos ficam na aba <b>Serviços</b>.</p>
 <h3 class="ag">Pix e sinal</h3><div class="g1">${f('vpx','Chave Pix (aparece depois do pedido)',CFG.pix)}${f('vsn','Valor do sinal (R$)',CFG.sinal,'ex.: 30')}<label>Mensagem do sinal (aparece para quem escolhe unhas)<textarea id="vsm" rows="4">${esc((CFG.sinalMsg||'').trim()||SINAL_PAD)}</textarea></label><p style="opacity:.75;font-size:.85rem;margin:0">Escreva {valor} onde quiser que apareça o valor do sinal. Se apagar tudo, volta para a mensagem padrão.</p></div>
 <h3 class="ag">Local</h3><div class="g1">${f('vle','Endereço',LOC.end)}${f('vlp','Estacionamento',LOC.est)}${f('vlr','Pontos de referência',LOC.ref)}${f('vlm','Link do Google Maps',LOC.maps)}</div>
 <p><button class="btn gold" id="vSave">Salvar alterações</button> <span id="vOk"></span></p>`}
 $('#aVal').onclick=async e=>{if(e.target.id!=='vSave')return;const n=id=>{const v=$('#'+id).value.trim().replace(',','.');return v===''||isNaN(v)?null:Number(v)};
-CFG.preco={};SERV.forEach((s,i)=>CFG.preco[s.n]=n('vp'+i));CFG.pix=$('#vpx').value.trim();CFG.sinal=n('vsn');{const m=$('#vsm').value.trim();CFG.sinalMsg=m===SINAL_PAD?'':m}
+CFG.pix=$('#vpx').value.trim();CFG.sinal=n('vsn');{const m=$('#vsm').value.trim();CFG.sinalMsg=m===SINAL_PAD?'':m}
 CFG.loc={end:$('#vle').value,est:$('#vlp').value,ref:$('#vlr').value,maps:$('#vlm').value.trim()};
 const er=await saveCfg();$('#vOk').textContent=er?'Erro: '+er.message:'Salvo ✓';if(!er)applyCfg()};
+/* serviços: a Ana liga/desliga, adiciona, edita e ordena os procedimentos */
+function srvAll(){const L=CFG.servicos;if(Array.isArray(L)&&L.length)return L;const P=CFG.preco||{};return SERV_PAD.map(s=>({...s,preco:s.n in P?P[s.n]:s.preco,ativo:true}))}
+let SV=[];
+const sMsg=t=>$$('#aSrv .sOk').forEach(x=>x.textContent=t);
+function rSrv(){SV=srvAll().map(s=>({...s}));
+$('#aSrv').innerHTML='<p><button class="btn gold" type="button" data-ssave>Salvar alterações</button> <span class="sOk"></span></p><div id="sV"></div><p><button class="btn ghost sm" type="button" id="sAdd">+ Adicionar procedimento</button></p><p><button class="btn gold" type="button" data-ssave>Salvar alterações</button> <span class="sOk"></span></p>';drawSV()}
+function drawSV(){const f=(k,i,l,v,ph)=>`<label>${l}<input data-k="${k}" data-i="${i}" value="${esc(v??'')}"${ph?` placeholder="${ph}"`:''}></label>`;
+$('#sV').innerHTML=SV.map((s,i)=>`<div class="bx" style="margin-bottom:12px"><label class="ck"><input type="checkbox" data-on="${i}"${s.ativo===false?'':' checked'}> Eu faço este procedimento (aparece no site)</label><div class="g1" style="margin-top:10px">${f('n',i,'Nome',s.n,'ex.: Alongamento')}<label>Categoria<select data-k="t" data-i="${i}">${Object.keys(GRUPOS).map(k=>`<option value="${k}"${s.t===k?' selected':''}>${GRUPOS[k]}</option>`).join('')}</select></label>${f('d',i,'Descrição',s.d)}${f('tempo',i,'Duração',s.tempo,'ex.: 1h30 ou 40min')}${f('preco',i,'Valor (R$)',s.preco,'ex.: 120')}</div><div class="acts"><button class="btn sm ghost" type="button" data-su="${i}" aria-label="Subir">↑</button><button class="btn sm ghost" type="button" data-sd="${i}" aria-label="Descer">↓</button><button class="btn sm ghost" type="button" data-sx="${i}">Remover</button></div></div>`).join('')||'<p class="vazio">Nenhum procedimento. Toque em adicionar.</p>'}
+$('#aSrv').oninput=e=>{const t=e.target;if(t.dataset.on!=null){SV[+t.dataset.on].ativo=t.checked;return}if(t.dataset.k!=null&&t.dataset.i!=null)SV[+t.dataset.i][t.dataset.k]=t.value};
+$('#aSrv').onclick=async e=>{const t=e.target.closest('button');if(!t)return;
+if(t.id==='sAdd'){SV.push({n:'',t:'unha',d:'',tempo:'',preco:null,ativo:true});drawSV();sMsg('');const l=$('#sV').lastElementChild;l.scrollIntoView({behavior:'smooth',block:'center'});l.querySelector('input[data-k=n]').focus();return}
+if(t.dataset.su!=null||t.dataset.sd!=null){const i=+(t.dataset.su??t.dataset.sd),dir=t.dataset.su!=null?-1:1;let j=i+dir;while(j>=0&&j<SV.length&&SV[j].t!==SV[i].t)j+=dir;if(j<0||j>=SV.length)return;[SV[i],SV[j]]=[SV[j],SV[i]];drawSV();return}
+if(t.dataset.sx!=null){const i=+t.dataset.sx;if(!confirm('Remover "'+(SV[i].n||'este procedimento')+'"? Se você só parou de fazer por um tempo, é melhor desligar em vez de remover. A remoção só vale depois de Salvar alterações.'))return;SV.splice(i,1);drawSV();return}
+if(t.dataset.ssave!=null){const L=[],vistos=new Set();
+for(const s of SV){const n=String(s.n||'').trim();if(!n){sMsg('Todo procedimento precisa de um nome.');return}
+const k=_n(n);if(vistos.has(k)){sMsg('"'+n+'" aparece duas vezes. Use nomes diferentes.');return}vistos.add(k);
+const pv=String(s.preco??'').trim().replace(',','.');if(pv!==''&&isNaN(pv)){sMsg('Valor inválido em "'+n+'". Use só números, ex.: 120');return}
+L.push({n,t:GRUPOS[s.t]?s.t:'unha',d:String(s.d||'').trim(),tempo:String(s.tempo||'').trim(),preco:pv===''?null:Number(pv),ativo:s.ativo!==false})}
+if(!L.some(s=>s.ativo)){sMsg('Deixe pelo menos um procedimento ligado.');return}
+$$('#aSrv [data-ssave]').forEach(b=>b.disabled=true);sMsg('Salvando…');
+const ant=CFG.servicos;CFG.servicos=L;const er=await saveCfg();
+if(er){CFG.servicos=ant;$$('#aSrv [data-ssave]').forEach(b=>b.disabled=false);sMsg('Erro: '+er.message);return}
+applyCfg();rSrv();sMsg('Salvo ✓')}};
 /* aba Promoções: cadastrar, editar e remover promoção e combos */
 let PC=[];
 function rPromo(){
